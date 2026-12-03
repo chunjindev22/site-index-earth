@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibi — Một khóa. Cả vũ trụ AI.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/vibi-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-intro-active">
+    <!-- Shared SVG Gradients for Metallic Gold Orbit Icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="planetGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff4d2" />
+          <stop offset="50%" stop-color="#dfc890" />
+          <stop offset="100%" stop-color="#b49254" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Sticky Cosmic Emerald Header -->
+    <header class="site-header" data-vibi-public-header>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a class="nav-brand" href="#top">
+          <img src="assets/vibi-mark.svg" alt="" width="22" height="22" />
+          <span>Vibi</span>
+        </a>
+
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#top" aria-current="page" data-i18n="nav_home">Trang chủ</a>
+            <a href="#start" data-i18n="nav_dashboard">Bảng điều khiển</a>
+            <a href="#explore" data-i18n="nav_models">Quảng trường mô hình</a>
+            <a href="#workflow" data-i18n="nav_rankings">Bảng xếp hạng</a>
+            <a href="#workflow" data-i18n="nav_status">Trạng thái kênh</a>
+            <a href="#explore" data-i18n="nav_iq">Giám sát IQ</a>
+            <a href="#explore" data-i18n="nav_canvas">Canvas vô hạn</a>
+            <a href="#faq" data-i18n="nav_docs">Tài liệu</a>
+          </div>
+
+          <div class="nav-controls">
+            <!-- Language Switcher -->
+            <div class="dropdown-wrap">
+              <button
+                type="button"
+                class="nav-icon-btn vibi-language-trigger"
+                id="langBtn"
+                aria-label="Ngôn ngữ"
+                aria-expanded="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
+                </svg>
+              </button>
+              <div class="dropdown-menu" id="langMenu" role="menu">
+                <button type="button" class="dropdown-item" data-lang="vi">
+                  <span>Tiếng Việt</span><span class="check" data-lang-check="vi">✓</span>
+                </button>
+                <button type="button" class="dropdown-item" data-lang="en">
+                  <span>English</span><span class="check" data-lang-check="en"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Theme Switcher -->
+            <div class="dropdown-wrap">
+              <button
+                type="button"
+                class="nav-icon-btn"
+                id="themeBtn"
+                aria-label="Chuyển đổi giao diện"
+                aria-expanded="false"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              </button>
+              <div class="dropdown-menu" id="themeMenu" role="menu">
+                <button type="button" class="dropdown-item" data-theme="light">
+                  <span data-i18n="theme_light">Ánh sáng</span><span class="check" data-theme-check="light"></span>
+                </button>
+                <button type="button" class="dropdown-item" data-theme="dark">
+                  <span data-i18n="theme_dark">Tối</span><span class="check" data-theme-check="dark">✓</span>
+                </button>
+                <button type="button" class="dropdown-item" data-theme="system">
+                  <span data-i18n="theme_system">Hệ thống</span><span class="check" data-theme-check="system"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Notifications -->
+            <button type="button" class="nav-icon-btn" id="bellBtn" aria-label="Thông báo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+              </svg>
+            </button>
+
+            <a href="#start" class="nav-login-btn" data-i18n="nav_login">Đăng nhập</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Vibi Home Wrapper -->
+    <div class="vibi-home is-intro" id="vibiHome" data-vibi-home="true" data-paused="false">
+      <!-- Intro Loading Overlay -->
+      <div class="intro-screen" id="introScreen">
+        <div class="intro-brand">✦ &nbsp; VIBI</div>
+        <div class="intro-progress">
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="introBar">
+            <strong><span id="introPct">0</span><small> %</small></strong>
+            <p data-i18n="intro_preparing">Đang chuẩn bị vũ trụ AI cho bạn</p>
+            <div class="progress-track"><span id="introFill"></span></div>
+          </div>
+        </div>
+        <p class="intro-motto" data-i18n="hero_title">Một khóa. Cả vũ trụ AI.</p>
+        <button type="button" class="intro-skip" id="skipIntroBtn">
+          <span data-i18n="intro_skip">Bỏ qua giới thiệu</span> ↗
+        </button>
+      </div>
+
+      <main id="top">
+        <!-- Floating Editorial Side Notes -->
+        <div class="hero-note note-left">
+          <p data-i18n="note_left_top">NHIỀU MÔ HÌNH. MỘT KẾT NỐI.</p>
+          <span data-i18n="note_left_sub">Sẵn sàng cho ý tưởng tiếp theo.</span>
+        </div>
+        <div class="hero-note note-right">
+          <p data-i18n="note_right_top">VĂN BẢN · HÌNH ẢNH · VIDEO</p>
+          <span data-i18n="note_right_sub">Hành trình mới bắt đầu tại đây.</span>
+        </div>
+
+        <!-- HERO UNIVERSE -->
+        <section class="universe" id="universe" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span><em style="font-style:normal" data-i18n="hero_eyebrow">VIBI · Cổng AI</em></p>
+            <h1 id="hero-title" data-i18n="hero_title">Một khóa. Cả vũ trụ AI.</h1>
+            <p class="tagline" data-i18n="hero_tagline">Từ một dòng mã đến vô vàn sáng tạo.</p>
+          </div>
+
+          <!-- 3D Earth + 3 Elliptical Orbits + 9 AI Model Planets -->
+          <div class="solar-system" id="solarSystem" aria-label="Vũ trụ mô hình AI">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="earth" id="earth">
+              <div class="earth-halo"></div>
+              <canvas id="globe" aria-hidden="true"></canvas>
+            </div>
+
+            <!-- 0: OpenAI -->
+            <a class="model openai" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 24 24" fill="url(#planetGold)" aria-hidden="true">
+                  <path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" />
+                </svg>
+              </span>
+              <span>OpenAI<small data-i18n="gpt_series">Dòng GPT</small></span>
+            </a>
+
+            <!-- 1: Claude -->
+            <a class="model claude" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 24 24" fill="url(#planetGold)" aria-hidden="true">
+                  <path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" />
+                </svg>
+              </span>
+              <span>Claude<small>ANTHROPIC</small></span>
+            </a>
+
+            <!-- 2: Qwen -->
+            <a class="model qwen" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 6l7 11.5L52.5 18l-6.5 12 6.5 12-13.5.5L32 54l-7-11.5L11.5 42 18 30l-6.5-12 13.5-.5L32 6Z" stroke="url(#planetGold)" stroke-width="4.5" stroke-linejoin="round" />
+                  <circle cx="32" cy="30" r="6" fill="url(#planetGold)" />
+                </svg>
+              </span>
+              <span>Qwen<small>ALIBABA</small></span>
+            </a>
+
+            <!-- 3: Grok -->
+            <a class="model grok" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="16" stroke="url(#planetGold)" stroke-width="5.5" />
+                  <path d="M16 50L48 14" stroke="url(#planetGold)" stroke-width="5.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span>Grok<small>xAI</small></span>
+            </a>
+
+            <!-- 4: Gemini -->
+            <a class="model gemini" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 64 64" fill="url(#planetGold)" aria-hidden="true">
+                  <path d="M26 10c1.8 11 7 16.2 18 18-11 1.8-16.2 7-18 18-1.8-11-7-16.2-18-18 11-1.8 16.2-7 18-18Z" />
+                  <path d="M47 22c1 6 3.8 8.8 9.8 9.8-6 1-8.8 3.8-9.8 9.8-1-6-3.8-8.8-9.8-9.8 6-1 8.8-3.8 9.8-9.8Z" opacity="0.88" />
+                </svg>
+              </span>
+              <span>Gemini<small>GOOGLE</small></span>
+            </a>
+
+            <!-- 5: Kimi -->
+            <a class="model kimi" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 64 64" fill="url(#planetGold)" aria-hidden="true">
+                  <text x="12" y="48" font-family="Lora, Georgia, serif" font-size="42" font-weight="600">K</text>
+                  <path d="M47 10l1.8 4.8L53.6 16.6l-4.8 1.8L47 23.2l-1.8-4.8-4.8-1.8 4.8-1.8L47 10Z" />
+                </svg>
+              </span>
+              <span>Kimi<small>MOONSHOT</small></span>
+            </a>
+
+            <!-- 6: DeepSeek -->
+            <a class="model deepseek" href="#explore">
+              <span class="model-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M5 30c12-13 31-15 43-7l8-8-1 15c5 5 4 14-3 18C31 62 9 49 5 30Zm12 0c8 4 17 4 24 0-9-3-17-3-24 0Z" fill="currentColor" />
+                  <circle cx="46" cy="30" r="2" fill="#152630" />
+                </svg>
+              </span>
+              <span>DeepSeek<small>DEEPSEEK AI</small></span>
+            </a>
+
+            <!-- 7: Seedance -->
+            <a class="model seedance" href="#explore">
+              <span class="model-icon bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span>Seedance<small>BYTEDANCE</small></span>
+            </a>
+
+            <!-- 8: GLM -->
+            <a class="model glm" href="#explore">
+              <span class="model-icon dots" aria-hidden="true">⠿</span>
+              <span>GLM<small>ZHIPU AI</small></span>
+            </a>
+          </div>
+
+          <!-- Hero Actions -->
+          <div class="hero-actions">
+            <p>
+              <span data-i18n="mod_lang">Mô hình ngôn ngữ</span>·<span data-i18n="mod_img">Tạo ảnh</span>·<span data-i18n="mod_vid">Tạo video</span>
+            </p>
+            <div class="button-row">
+              <a class="button primary" href="#start">
+                <span data-i18n="cta_dashboard">Mở bảng điều khiển</span><span>↗</span>
+              </a>
+              <a class="button secondary" href="#explore">
+                <span data-i18n="cta_models">Khám phá mô hình</span><span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <a class="scroll-cue" href="#explore">
+            ↓<span data-i18n="scroll_cue">CUỘN XUỐNG ĐỂ KHÁM PHÁ</span>
+          </a>
+
+          <button type="button" id="pause" class="pause" aria-label="Tạm dừng chuyển động" aria-pressed="false">
+            <span aria-hidden="true" id="pauseGlyph">Ⅱ</span>
+          </button>
+        </section>
+
+        <!-- PLATFORM SECTIONS -->
+        <div class="vibi-platform">
+          <!-- Section 01: From Code to Creation -->
+          <section class="explore content" id="explore">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow" data-i18n="s1_eyebrow">01 / TỪ MÃ NGUỒN ĐẾN SÁNG TẠO</p>
+                <h2 data-i18n="s1_title">Mọi sáng tạo,<br />một điểm kết nối.</h2>
+              </div>
+              <p class="intro" data-i18n="s1_intro">
+                Một không gian để quản lý API, khám phá mô hình và theo dõi cách bạn sử dụng AI.
+              </p>
+            </div>
+
+            <div class="feature-grid">
+              <!-- Card 1: Text -->
+              <a class="feature" href="#start">
+                <div class="feature-top">
+                  <span data-i18n="c1_label">Văn bản</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+                    <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+                  </svg>
+                </div>
+                <div class="feature-art brand-stage" aria-hidden="true">
+                  <i class="brand-orbit"></i>
+                  <i class="brand-orbit inner"></i>
+                  <span class="brand-gem gem-0">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" /></svg>
+                  </span>
+                  <span class="brand-gem gem-1">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" /></svg>
+                  </span>
+                  <span class="brand-gem gem-2">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" /></svg>
+                  </span>
+                  <span class="art-caption">OpenAI · Claude · Gemini</span>
+                </div>
+                <h3 data-i18n="c1_title">Từ ý tưởng đến câu trả lời.</h3>
+                <p data-i18n="c1_desc">Khám phá các mô hình đang được mở trên Vibi, xem thông tin và mức giá trước khi sử dụng.</p>
+                <div class="feature-brands" aria-hidden="true">
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="2.5" /></svg></span>
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></span>
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" /></svg></span>
+                  <span>API</span>
+                </div>
+                <span class="feature-link"><span data-i18n="cta_models">Khám phá mô hình</span><span>↗</span></span>
+              </a>
+
+              <!-- Card 2: Image -->
+              <a class="feature" href="#start">
+                <div class="feature-top">
+                  <span data-i18n="c2_label">Hình ảnh</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                  </svg>
+                </div>
+                <div class="feature-art brand-stage" aria-hidden="true">
+                  <i class="brand-orbit"></i>
+                  <i class="brand-orbit inner"></i>
+                  <span class="brand-gem gem-0">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z" /></svg>
+                  </span>
+                  <span class="brand-gem gem-1">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" /></svg>
+                  </span>
+                  <span class="brand-gem gem-2">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M14.944 18.587l-1.704-.445V10.01l1.824-.462c1-.254 1.84-.461 1.88-.453.032 0 .056 2.235.056 4.972v4.973l-.176-.008c-.104 0-.952-.207-1.88-.446zM7 16.542c0-2.736.024-4.98.064-4.98.032-.008.872.2 1.88.454l1.816.461-.016 4.05-.024 4.049-1.632.422c-.896.23-1.736.445-1.856.469L7 21.523v-4.98zM19.24 12.477c0-9.03.008-9.515.144-9.475.072.024.784.207 1.576.406.792.207 1.576.405 1.744.445l.296.08-.016 8.56-.024 8.568-1.624.414c-.888.23-1.728.437-1.856.47l-.24.055v-9.523zM1 12.509c0-4.678.024-8.505.064-8.505.032 0 .872.207 1.872.454l1.824.461v7.582c0 4.16-.016 7.574-.032 7.574-.024 0-.872.215-1.88.47L1 21.013v-8.505z" /></svg>
+                  </span>
+                  <span class="art-caption">OpenAI · Gemini · ByteDance</span>
+                </div>
+                <h3 data-i18n="c2_title">Tạo hình ảnh</h3>
+                <p data-i18n="c2_desc">Khám phá các mô hình tạo ảnh và tính năng chỉnh sửa được hỗ trợ trong danh mục.</p>
+                <div class="feature-brands" aria-hidden="true">
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="2.5" /></svg></span>
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" /></svg></span>
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="3" height="12" rx="1" /><rect x="9" y="10" width="3" height="8" rx="1" /><rect x="15" y="8" width="3" height="10" rx="1" /><rect x="20" y="4" width="3" height="16" rx="1" /></svg></span>
+                  <span>API</span>
+                </div>
+                <span class="feature-link"><span data-i18n="cta_models">Khám phá mô hình</span><span>↗</span></span>
+              </a>
+
+              <!-- Card 3: Video -->
+              <a class="feature" href="#start">
+                <div class="feature-top">
+                  <span data-i18n="c3_label">Video</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" />
+                  </svg>
+                </div>
+                <div class="feature-art brand-stage" aria-hidden="true">
+                  <i class="brand-orbit"></i>
+                  <i class="brand-orbit inner"></i>
+                  <span class="brand-gem gem-0">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><path d="M14.944 18.587l-1.704-.445V10.01l1.824-.462c1-.254 1.84-.461 1.88-.453.032 0 .056 2.235.056 4.972v4.973l-.176-.008c-.104 0-.952-.207-1.88-.446zM7 16.542c0-2.736.024-4.98.064-4.98.032-.008.872.2 1.88.454l1.816.461-.016 4.05-.024 4.049-1.632.422c-.896.23-1.736.445-1.856.469L7 21.523v-4.98zM19.24 12.477c0-9.03.008-9.515.144-9.475.072.024.784.207 1.576.406.792.207 1.576.405 1.744.445l.296.08-.016 8.56-.024 8.568-1.624.414c-.888.23-1.728.437-1.856.47l-.24.055v-9.523zM1 12.509c0-4.678.024-8.505.064-8.505.032 0 .872.207 1.872.454l1.824.461v7.582c0 4.16-.016 7.574-.032 7.574-.024 0-.872.215-1.88.47L1 21.013v-8.505z" /></svg>
+                  </span>
+                  <span class="brand-gem gem-1">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.493 21.234c-1.112-1.451-1.109-4.263-.081-7.459l-4.557-2.63a1.683 1.683 0 01-.85-1.304 1.505 1.505 0 01.08-.622 13.18 13.18 0 011.037-2.255c3.476-6.02 10.916-8.23 16.619-4.938.46.266.82.67 1.081 1.184.785 1.545.685 4.096-.234 6.954l4.557 2.631c.339.196.596.492.736.832a1.53 1.53 0 01.034 1.093 13.146 13.146 0 01-1.037 2.255c-3.476 6.02-10.916 8.23-16.619 4.938a2.6 2.6 0 01-.766-.68zm11.096-6.615c-2.073 3.591-5.808 5.316-8.343 3.852-1.267-.731-1.994-2.122-2.145-3.778-.095-1.035.036-2.173.4-3.32.217-.684.517-1.37.902-2.039l.008-.014c2.073-3.59 5.808-5.315 8.343-3.852.633.366 1.13.895 1.49 1.54.986 1.772.922 4.415-.285 6.914-.111.23-.232.457-.362.683l-.008.014z" /></svg>
+                  </span>
+                  <span class="brand-gem gem-2">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16.278 2c1.156 0 2.093.927 2.093 2.07v12.501a.74.74 0 00.744.709.74.74 0 00.743-.709V9.099a2.06 2.06 0 012.071-2.049A2.06 2.06 0 0124 9.1v6.561a.649.649 0 01-.652.645.649.649 0 01-.653-.645V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v7.472a2.037 2.037 0 01-2.048 2.026 2.037 2.037 0 01-2.048-2.026v-12.5a.785.785 0 00-.788-.753.785.785 0 00-.789.752l-.001 15.904A2.037 2.037 0 0113.441 22a2.037 2.037 0 01-2.048-2.026V18.04c0-.356.292-.645.652-.645.36 0 .652.289.652.645v1.934c0 .263.142.506.372.638.23.131.514.131.744 0a.734.734 0 00.372-.638V4.07c0-1.143.937-2.07 2.093-2.07zm-5.674 0c1.156 0 2.093.927 2.093 2.07v11.523a.648.648 0 01-.652.645.648.648 0 01-.652-.645V4.07a.785.785 0 00-.789-.78.785.785 0 00-.789.78v14.013a2.06 2.06 0 01-2.07 2.048 2.06 2.06 0 01-2.071-2.048V9.1a.762.762 0 00-.766-.758.762.762 0 00-.766.758v3.8a2.06 2.06 0 01-2.071 2.049A2.06 2.06 0 010 12.9v-1.378c0-.357.292-.646.652-.646.36 0 .653.29.653.646V12.9c0 .418.343.757.766.757s.766-.339.766-.757V9.099a2.06 2.06 0 012.07-2.048 2.06 2.06 0 012.071 2.048v8.984c0 .419.343.758.767.758.423 0 .766-.339.766-.758V4.07c0-1.143.937-2.07 2.093-2.07z" /></svg>
+                  </span>
+                  <span class="art-caption">ByteDance · Kling · Minimax</span>
+                </div>
+                <h3 data-i18n="c3_title">Tạo video</h3>
+                <p data-i18n="c3_desc">Khám phá các mô hình video, định dạng hỗ trợ và tùy chọn tạo nội dung trong danh mục.</p>
+                <div class="feature-brands" aria-hidden="true">
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="3" height="12" rx="1" /><rect x="9" y="10" width="3" height="8" rx="1" /><rect x="15" y="8" width="3" height="10" rx="1" /><rect x="20" y="4" width="3" height="16" rx="1" /></svg></span>
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2" /></svg></span>
+                  <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12c2-6 4 6 6 0s4 6 6 0 4 6 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></span>
+                  <span>API</span>
+                </div>
+                <span class="feature-link"><span data-i18n="cta_models">Khám phá mô hình</span><span>↗</span></span>
+              </a>
+            </div>
+
+            <!-- Model Family Pill Strip -->
+            <div class="model-strip" aria-label="Danh mục mô hình">
+              <a href="#start">✦ OpenAI</a>
+              <a href="#start">✳ Claude</a>
+              <a href="#start">✧ Gemini</a>
+              <a href="#start">⊘ Grok</a>
+              <a href="#start">✡ Qwen</a>
+              <a href="#start">K✦ Kimi</a>
+            </div>
+
+            <p class="catalogue-note" data-i18n="catalogue_note">
+              Hãy xem danh mục mô hình và quyền của tài khoản. Biểu tượng trên trang chủ thể hiện các hệ mô hình; khả năng truy cập phụ thuộc kênh đã tích hợp và nhóm của bạn.
+            </p>
+          </section>
+
+          <!-- Section 02: Connection -->
+          <section class="workflow content" id="workflow">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow" data-i18n="s2_eyebrow">02 / KẾT NỐI</p>
+                <h2 data-i18n="s2_title">Một khóa, nhiều khả năng.</h2>
+              </div>
+              <p class="intro" data-i18n="s2_intro">
+                Quản lý khóa API và quyền truy cập các mô hình được cấp cho tài khoản của bạn.
+              </p>
+            </div>
+
+            <div class="workflow-grid">
+              <a class="routing-card" href="#start">
+                <div class="routing-art" aria-hidden="true">
+                  <svg viewBox="0 0 540 205">
+                    <path d="M100 105C175 105 175 55 270 55S360 105 435 105" />
+                    <path d="M100 105C175 105 175 155 270 155S360 105 435 105" />
+                  </svg>
+                  <span class="routing-node node-key">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+                    </svg>
+                    Vibi Key
+                  </span>
+                  <span class="routing-node node-model-a">Claude</span>
+                  <span class="routing-node node-model-b">GPT · Gemini</span>
+                  <span class="routing-node node-result">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    API
+                  </span>
+                </div>
+                <div class="routing-copy">
+                  <p class="eyebrow" data-i18n="s2_key_eyebrow">Khóa API</p>
+                  <h3 data-i18n="s2_key_title">một điểm kết nối.</h3>
+                  <p data-i18n="s2_key_desc">Dùng địa chỉ API, khóa cá nhân và đúng tên mô hình trong danh mục.</p>
+                  <span class="inline-link"><span data-i18n="s2_key_link">Quản lý khóa API</span><span>↗</span></span>
+                </div>
+              </a>
+
+              <div class="utility-cards">
+                <a href="#explore">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+                    <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                    <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+                  </svg>
+                  <div>
+                    <h3 data-i18n="u1_title">Danh mục mô hình</h3>
+                    <p data-i18n="c1_desc">Khám phá các mô hình đang được mở trên Vibi, xem thông tin và mức giá trước khi sử dụng.</p>
+                    <span class="inline-link"><span data-i18n="cta_models">Khám phá mô hình</span><span>↗</span></span>
+                  </div>
+                </a>
+
+                <a href="#start">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+                  </svg>
+                  <div>
+                    <h3 data-i18n="u2_title">Nhật ký sử dụng</h3>
+                    <p data-i18n="u2_desc">Theo dõi lịch sử gọi API, lượng sử dụng và chi phí tại cùng một nơi.</p>
+                    <span class="inline-link"><span data-i18n="u2_link">Xem lịch sử sử dụng</span><span>↗</span></span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 02b: Get Started -->
+          <section class="start content" id="start">
+            <div class="integration-copy">
+              <p class="eyebrow" data-i18n="s3_eyebrow">02 / BẮT ĐẦU CÙNG VIBI</p>
+              <h2 data-i18n="s3_title">Từ một dòng mã,<br />mở ra điều tiếp theo.</h2>
+              <p class="intro" data-i18n="s3_endpoint_label">Địa chỉ API của bạn</p>
+
+              <div class="endpoint">
+                <code id="endpointCode">https://api.vibi.top/v1</code>
+                <button type="button" class="vibi-copy" data-copy="https://api.vibi.top/v1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span data-i18n="copy">Sao chép</span>
+                </button>
+              </div>
+
+              <ol class="steps">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h3 data-i18n="step1_title">Mở bảng điều khiển</h3>
+                    <p data-i18n="step1_desc">Đăng nhập vào tài khoản Vibi được cấp cho bạn.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h3 data-i18n="step2_title">Tạo khóa API của bạn</h3>
+                    <p data-i18n="step2_desc">Chọn hạn mức và các quyền phù hợp với ứng dụng.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <h3 data-i18n="step3_title">Kết nối và bắt đầu</h3>
+                    <p data-i18n="s2_key_desc">Dùng địa chỉ API, khóa cá nhân và đúng tên mô hình trong danh mục.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="code-window">
+              <div class="code-heading">
+                <span><i></i><i></i><i></i></span>
+                <span>cURL</span>
+                <button type="button" class="code-copy-btn" id="copyCurlBtn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                  </svg>
+                  <span data-i18n="copy">Sao chép</span>
+                </button>
+              </div>
+              <pre><code id="curlSnippet">curl https://api.vibi.top/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_VIBI_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "YOUR_MODEL_ID",
+    "messages": [
+      {"role": "user", "content": "Hello"}
+    ],
+    "stream": true
+  }'</code></pre>
+              <div class="code-footer">
+                <span>OpenAI-compatible</span>
+                <span>HTTPS · SSE</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 03: FAQ -->
+          <section class="faq content" id="faq">
+            <div>
+              <p class="eyebrow" data-i18n="s4_eyebrow">03 / MỘT VÀI ĐIỀU BẠN CÓ THỂ MUỐN BIẾT</p>
+              <h2 data-i18n="s4_title">Trước khi bắt đầu.</h2>
+              <p class="intro" data-i18n="s1_intro">
+                Một không gian để quản lý API, khám phá mô hình và theo dõi cách bạn sử dụng AI.
+              </p>
+            </div>
+
+            <div class="faq-list">
+              <details>
+                <summary>
+                  <em style="font-style:normal" data-i18n="faq1_q">Một khóa API có dùng được nhiều mô hình không?</em>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p data-i18n="faq1_a">
+                  Có. Một khóa có thể gọi các mô hình được mở cho nhóm tài khoản và được cho phép trong cài đặt của khóa đó.
+                </p>
+              </details>
+
+              <details>
+                <summary>
+                  <em style="font-style:normal" data-i18n="faq2_q">Làm sao biết mô hình nào đang sử dụng được?</em>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p data-i18n="catalogue_note">
+                  Hãy xem danh mục mô hình và quyền của tài khoản. Biểu tượng trên trang chủ thể hiện các hệ mô hình; khả năng truy cập phụ thuộc kênh đã tích hợp và nhóm của bạn.
+                </p>
+              </details>
+
+              <details>
+                <summary>
+                  <em style="font-style:normal" data-i18n="faq3_q">Tôi xem chi phí và lịch sử ở đâu?</em>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p data-i18n="faq3_a">
+                  Bạn có thể xem trong bảng điều khiển và trang lịch sử sử dụng sau khi đăng nhập.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Final CTA Banner -->
+          <section class="final-cta">
+            <p class="eyebrow">VIBI API</p>
+            <h2 data-i18n="hero_title">Một khóa. Cả vũ trụ AI.</h2>
+            <p data-i18n="s1_intro">
+              Một không gian để quản lý API, khám phá mô hình và theo dõi cách bạn sử dụng AI.
+            </p>
+            <div class="button-row">
+              <a class="button primary" href="#start">
+                <span data-i18n="cta_dashboard">Mở bảng điều khiển</span><span>↗</span>
+              </a>
+              <a class="button secondary" href="#explore">
+                <span data-i18n="cta_models">Khám phá mô hình</span><span>↗</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="content">
+        <a class="footer-brand" href="#top">
+          <img src="assets/vibi-mark.svg" width="28" height="28" alt="" />
+          <span>Vibi</span>
+        </a>
+        <p data-i18n="hero_title">Một khóa. Cả vũ trụ AI.</p>
+        <div class="footer-links">
+          <a href="#explore"><span data-i18n="u1_title">Danh mục mô hình</span> ↗</a>
+          <a href="#start"><span data-i18n="cta_dashboard">Mở bảng điều khiển</span> ↗</a>
+        </div>
+        <small><a href="#top" data-i18n="licenses">Giấy phép</a></small>
+      </footer>
+    </div>
+
+    <!-- Bottom-Left Ambience Orb -->
+    <button type="button" class="vibi-ambience-orb" id="ambienceBtn" aria-label="Một chút bình yên">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="dot" id="ambienceDot"></span>
+    </button>
+
+    <!-- Bottom-Right Vibi AI Dog Mascot -->
+    <div class="vibi-pet-launcher">
+      <div class="pet-bubble" id="petBubble" data-i18n="pet_bubble">Cần hỗ trợ? Hỏi Vibi nhé •</div>
+      <button type="button" class="pet-avatar-btn" id="petBtn" aria-label="Hỗ trợ AI">
+        <img src="assets/vibi-dog.jpg" alt="Vibi AI Mascot" />
+        <span class="pet-badge" data-i18n="pet_badge">Hỗ trợ AI</span>
+      </button>
+    </div>
+
+    <!-- Ambience Modal -->
+    <div class="modal-backdrop" id="ambienceModal" role="dialog" aria-modal="true" aria-labelledby="ambienceTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="ambienceTitle" data-i18n="amb_title">Một chút bình yên</h3>
+          <button type="button" id="closeAmbienceBtn" aria-label="Đóng">✕</button>
+        </div>
+        <div class="modal-body">
+          <p data-i18n="amb_desc">Bật âm thanh nền nhẹ nhàng bằng Web Audio API để thư giãn trong lúc khám phá vũ trụ AI.</p>
+          <button type="button" class="audio-toggle-btn" id="toggleAudioBtn" data-i18n="amb_play">
+            ▶ Phát nhạc nền dịu nhẹ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
